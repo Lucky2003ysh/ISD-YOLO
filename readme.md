@@ -1,6 +1,5 @@
 # 1. requirements and usage
 
-We propose an ISD-YOLO, and more information are in our paper:`**Enhanced Industrial Surface Defect Detection with ISD-YOLO: A Lightweight Feature Enhancement and Boundary Sample-Focused Adaptive Weighting Method**`
 
 ## 1.1 requirements
 
@@ -36,40 +35,19 @@ if __name__ == '__main__':
 
 **Code located in:** `ultralytics/nn/Conv/LSCMDC.py`
 
-**Description**
 
-We propose a LSCMDC module. Directly using traditional convolution for downsampling results in detail loss, while a purely lightweight design sacrifices feature expression capabilities. Therefore, the module first designs a Space-to-Channel (SPC) mechanism to achieve downsampling without losing learnable information. Considering that surface defects in industrial images follow a certain spatial distribution, multi-directional convolution and feature fusion are used to enhance defect feature extraction.The workflow of the LSCMDC module is shown in Fig. 1.
-
-<img width="865" height="485" alt="image" src="https://github.com/user-attachments/assets/a524d3d5-fdb0-4755-af56-658bc5e84cb9" />
-
-
-​                                                                                                                 Fig 1. LSCMDC module
 
 ## 2.2 GLAM
 
 **Code located in:** `ultralytics/nn/attention/attention.py` 
 
-**Description**
 
-GLAM draws on the sequential channel and spatial attention architecture of CBAM and GAM, and reconstructs their sub-modules to tackle the current problems in industrial defect detection, such as the need for lightweight design and insufficient global information interaction. The overall processing flow can be referred to as shown in Fig. 2.
-
-<img width="865" height="291" alt="image" src="https://github.com/user-attachments/assets/e60af887-d8a2-47a6-96f4-eda9679dd134" />
-
-
-​                                                                                                                          Fig 2. GLAM
 
 ## 2.3 AW loss
 
 **Code located in:** `ultralytics/utils/loss.py/class AWLoss` 
 
-**Description**
 
-The function curve of the AW Loss is shown in Fig. 3.
-
-<img width="263" height="263" alt="image" src="https://github.com/user-attachments/assets/73b711db-2125-4702-b069-fdc046af9f08" />
-
-
-​                                                                                                                               Fig 3. AW loss
 
 ---
 
